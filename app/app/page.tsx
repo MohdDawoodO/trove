@@ -10,5 +10,5 @@ export default async function AppPage() {
     redirect("/");
   }
 
-  return <div>Welcome back, {session.user?.name}</div>;
+  return <div>items</div>;
 }

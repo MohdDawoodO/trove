@@ -38,8 +38,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     }));
   }
 
-  console.log(session);
-
   return (
     <html
       lang="en"

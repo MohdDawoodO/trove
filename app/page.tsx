@@ -1,5 +1,5 @@
 import HeroSection from "@/components/landing page/hero";
-import HomeNav from "@/components/landing page/nav";
+import HomeNav from "@/components/nav/home-nav";
 import FeaturesSection from "@/components/landing page/features";
 import { auth } from "@/server/auth";
 import SessionRedirect from "@/components/session-redirect";

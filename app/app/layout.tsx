@@ -1,10 +1,15 @@
 import { PropsWithChildren } from "react";
 import { auth } from "@/server/auth";
 import { redirect } from "next/navigation";
+import AppNav from "@/components/nav/app-nav";
 
 export default async function AppLayout({ children }: PropsWithChildren) {
   const session = await auth();
   if (!session) redirect("/");
 
-  return children;
+  return (
+    <div className="flex flex-col gap-8">
+      <AppNav image={session.user.image} name={session.user.name} /> {children}
+    </div>
+  );
 }
