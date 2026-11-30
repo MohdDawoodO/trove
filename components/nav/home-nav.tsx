@@ -6,7 +6,7 @@ import AuthDialog from "@/components/auth/auth-dialog";
 
 export default function HomeNav() {
   return (
-    <nav className="flex items-center justify-between p-4 2xl:px-0">
+    <nav className="flex items-center justify-between py-4">
       <h1 className="text-xl font-bold sm:text-2xl">Trove</h1>
       <ul className="flex gap-2">
         <li className="hidden sm:flex">

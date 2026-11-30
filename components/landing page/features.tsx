@@ -29,7 +29,7 @@ export default function FeaturesSection() {
   ];
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 pb-16 lg:pb-0 2xl:px-0">
+    <div className="flex min-h-screen items-center justify-center pb-16 lg:pb-0">
       <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
           <Card key={feature.title} className="flex-1 gap-4">

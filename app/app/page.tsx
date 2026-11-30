@@ -1,5 +1,6 @@
 import { auth } from "@/server/auth";
 import { redirect } from "next/navigation";
+import AddItemDialog from "@/components/item/add-item-dialog";
 
 export const instant = false;
 
@@ -10,5 +11,9 @@ export default async function AppPage() {
     redirect("/");
   }
 
-  return <div>items</div>;
+  return (
+    <div className="relative flex-1">
+      items <AddItemDialog />
+    </div>
+  );
 }

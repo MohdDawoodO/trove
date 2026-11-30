@@ -47,7 +47,7 @@ export default function AppNav({
 
   return (
     <header>
-      <nav className="bg-background relative z-10 flex items-center justify-between p-4 2xl:px-0">
+      <nav className="bg-background relative z-10 flex items-center justify-between py-4">
         {!open && (
           <Link href="/app">
             <h1 className="cursor-pointer text-xl font-bold hover:opacity-90 sm:text-2xl">

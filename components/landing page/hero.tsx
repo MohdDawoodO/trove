@@ -47,7 +47,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-12 px-4 2xl:px-0">
+    <div className="flex flex-1 flex-col items-center justify-center gap-12">
       <div className="absolute top-0 left-0 -z-1 h-full w-full">
         <div className="cover to-background from-background/75 absolute top-0 left-0 h-full w-full bg-linear-to-b from-0% to-70% backdrop-blur-xs" />
         <Image
