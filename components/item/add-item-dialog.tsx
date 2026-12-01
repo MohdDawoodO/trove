@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { DollarSignIcon, PlusIcon } from "lucide-react";
 import { Dropzone } from "@/components/ui/dropzone";
-import { useState } from "react";
+import { ReactElement, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ItemSchema } from "@/types/item-schema";
@@ -39,7 +39,7 @@ import { imageKitSignature } from "@/lib/image-kit-signature";
 import { Progress } from "@/components/ui/progress";
 import { useRouter } from "next/navigation";
 
-export default function AddItemDialog() {
+export default function AddItemDialog({ render }: { render?: ReactElement }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -133,15 +133,19 @@ export default function AddItemDialog() {
       }}
     >
       <DialogTrigger
+        className={!render ? "absolute right-0 bottom-12" : ""}
         render={
-          <Button className="group h-10 w-10 justify-start gap-2 overflow-hidden rounded-full duration-300 hover:w-30">
-            <PlusIcon className="scale-125" strokeWidth={2.5} />
-            <span className="text-sm font-semibold opacity-0 duration-300 group-hover:opacity-100">
-              Add Items
-            </span>
-          </Button>
+          render ? (
+            render
+          ) : (
+            <Button className="group h-10 w-10 justify-start gap-2 overflow-hidden rounded-full duration-300 hover:w-30">
+              <PlusIcon className="scale-125" strokeWidth={2.5} />
+              <span className="text-sm font-semibold opacity-0 duration-300 group-hover:opacity-100">
+                Add Items
+              </span>
+            </Button>
+          )
         }
-        className="absolute right-0 bottom-12"
       />
       <DialogContent className="max-h-[90vh] scrollbar-none overflow-y-scroll">
         <DialogHeader>
