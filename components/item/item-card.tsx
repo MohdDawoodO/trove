@@ -10,10 +10,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EditIcon, HeartIcon } from "lucide-react";
+import { HeartIcon } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
+import EditItemDialog from "@/components/item/edit-item-dialog";
 
 export default function ItemCard({
   id,
@@ -44,13 +45,13 @@ export default function ItemCard({
           className="pointer-events-none aspect-square w-full object-cover"
         />
         <Badge className="absolute bottom-1.25 left-1">${price}</Badge>
-        <Button
-          className="absolute top-1.25 right-1"
-          size="icon-sm"
-          variant="outline"
-        >
-          <EditIcon />
-        </Button>
+        <EditItemDialog
+          itemID={id}
+          price={price}
+          sourceLink={sourceLink!}
+          name={itemName}
+          imageURL={image}
+        />
         <Button
           className="absolute right-1 bottom-1.25 rounded-full"
           size="icon-sm"

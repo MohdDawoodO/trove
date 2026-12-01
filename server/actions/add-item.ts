@@ -6,7 +6,7 @@ import { auth } from "@/server/auth";
 import { db } from "@/server";
 import { eq } from "drizzle-orm";
 import { items, users } from "@/server/schema";
-import { ImageKit } from "@imagekit/nodejs";
+import { deleteImage } from "@/server/actions/delete-image";
 
 const action = createSafeActionClient();
 
@@ -54,11 +54,3 @@ export const addItem = action
       return { error: "Something went wrong" };
     },
   );
-
-async function deleteImage(imageID: string) {
-  const client = new ImageKit({
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-  });
-
-  await client.files.delete(imageID!);
-}
