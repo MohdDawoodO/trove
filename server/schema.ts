@@ -1,9 +1,11 @@
 import {
   pgTable,
   text,
+  serial,
   primaryKey,
   integer,
   timestamp,
+  boolean,
 } from "drizzle-orm/pg-core";
 import type { AdapterAccountType } from "@auth/core/adapters";
 
@@ -16,6 +18,7 @@ export const users = pgTable("user", {
   emailVerified: timestamp("emailVerified", { mode: "date" }),
   image: text("image"),
 });
+
 export const accounts = pgTable(
   "account",
   {
@@ -41,3 +44,16 @@ export const accounts = pgTable(
     },
   ],
 );
+
+export const items = pgTable("item", {
+  id: serial("id").primaryKey(),
+  userID: text("userID")
+    .notNull()
+    .references(() => users.id),
+  name: text("name").notNull(),
+  price: integer("price").notNull(),
+  favorite: boolean("favorite").default(false).notNull(),
+  imageURL: text("image").notNull(),
+  imageID: text("imageID").notNull(),
+  sourceLink: text("sourceLink"),
+});

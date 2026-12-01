@@ -13,7 +13,7 @@ export default async function AppPage() {
 
   return (
     <div className="relative flex-1">
-      items <AddItemDialog />
+      items <AddItemDialog userID={session.user.id} />
     </div>
   );
 }

@@ -108,7 +108,13 @@ export function ChangeNameDialog({
           {error && <ErrorMessage>{error}</ErrorMessage>}
         </DialogHeader>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline">Cancel</Button>} />
+          <DialogClose
+            render={
+              <Button variant="outline" disabled={status === "executing"}>
+                Cancel
+              </Button>
+            }
+          />
           <Button
             type="submit"
             onClick={form.handleSubmit(onSubmit)}
