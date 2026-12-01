@@ -20,7 +20,10 @@ export default async function AppPage() {
 
   const wishlistedItems = await db.query.items.findMany({
     where: eq(items.userID, session.user.id),
-    columns: { id: true, name: true, sourceLink: true, imageURL: true },
+    columns: {
+      userID: false,
+      imageID: false,
+    },
     orderBy: (items, { desc }) => [desc(items.id)],
   });
 
@@ -49,7 +52,10 @@ export default async function AppPage() {
         {wishlistedItems.map((item) => (
           <ItemCard
             key={item.id}
+            id={item.id}
+            favorite={item.favorite}
             itemName={item.name}
+            price={item.price}
             image={item.imageURL}
             sourceLink={item.sourceLink}
           />
