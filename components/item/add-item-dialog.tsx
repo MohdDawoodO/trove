@@ -34,12 +34,19 @@ import { useAction } from "next-safe-action/hooks";
 import { addItem } from "@/server/actions/add-item";
 import SuccessMessage from "@/components/ui/success-message";
 import ErrorMessage from "@/components/ui/error-message";
+import { upload } from "@imagekit/next";
+import { imageKitSignature } from "@/lib/image-kit-signature";
+import { Progress } from "@/components/ui/progress";
+import { useRouter } from "next/navigation";
 
-export default function AddItemDialog({ userID }: { userID: string }) {
-  const [file, setFile] = useState<string | undefined>("");
+export default function AddItemDialog() {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const router = useRouter();
 
   const form = useForm({
     resolver: zodResolver(ItemSchema),
@@ -50,15 +57,20 @@ export default function AddItemDialog({ userID }: { userID: string }) {
       imageURL: "",
       price: 0,
       sourceLink: "",
-      userID,
     },
   });
 
-  const { execute, status } = useAction(addItem, {
+  const { execute } = useAction(addItem, {
     onSuccess: (data) => {
+      setLoading(false);
       if (data.data.success) {
         setSuccess(data.data.success);
         setError("");
+
+        setTimeout(() => {
+          router.refresh();
+          setOpen(false);
+        }, 500);
       }
       if (data.data.error) {
         setError(data.data.error);
@@ -66,22 +78,57 @@ export default function AddItemDialog({ userID }: { userID: string }) {
       }
     },
     onError: (err) => {
+      setLoading(false);
       console.log(err);
       setError("Something went wrong");
       setSuccess("");
     },
+    onExecute: () => {
+      setLoading(true);
+      setError("");
+      setSuccess("");
+    },
   });
 
-  function onSubmit(values: z.infer<typeof ItemSchema>) {
-    console.log(values);
+  async function onSubmit(values: z.infer<typeof ItemSchema>) {
+    setLoading(true);
+
+    const { imageURL, sourceLink, favorite, price, name } = values;
+
+    const { signature, token, expire, publicKey } = await imageKitSignature();
+
+    const result = await upload({
+      expire,
+      token,
+      publicKey,
+      signature,
+      file: imageURL,
+      fileName: name,
+      onProgress: (e) => {
+        setProgress((e.loaded * 100) / e.total);
+      },
+    });
+
+    execute({
+      name,
+      price,
+      favorite,
+      sourceLink,
+      imageID: result.fileId!,
+      imageURL: result.url!,
+    });
   }
 
   return (
     <Dialog
+      open={open}
+      onOpenChange={setOpen}
       onOpenChangeComplete={(e) => {
         if (!e) {
           form.reset();
-          form.setValue("userID", userID);
+          setProgress(0);
+          setError("");
+          setSuccess("");
         }
       }}
     >
@@ -96,7 +143,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
         }
         className="absolute right-0 bottom-12"
       />
-      <DialogContent>
+      <DialogContent className="max-h-[90vh] scrollbar-none overflow-y-scroll">
         <DialogHeader>
           <DialogTitle className="font-semibold">Add a new item.</DialogTitle>
         </DialogHeader>
@@ -105,6 +152,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
             <Controller
               name="imageURL"
               control={form.control}
+              disabled={loading}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel>Item image</FieldLabel>
@@ -124,6 +172,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
             <Controller
               name="name"
               control={form.control}
+              disabled={loading}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="item-name">Item name</FieldLabel>
@@ -144,6 +193,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
               <Controller
                 name="price"
                 control={form.control}
+                disabled={loading}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="item-price">Price</FieldLabel>
@@ -172,6 +222,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
               <Controller
                 name="favorite"
                 control={form.control}
+                disabled={loading}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="favorite">Favorite</FieldLabel>
@@ -190,6 +241,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
             <Controller
               name="sourceLink"
               control={form.control}
+              disabled={loading}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="item-price">Source Link</FieldLabel>
@@ -208,6 +260,8 @@ export default function AddItemDialog({ userID }: { userID: string }) {
             />
           </FieldGroup>
         </form>
+        {progress > 0 && <Progress value={progress} />}
+
         {success && <SuccessMessage>{success}</SuccessMessage>}
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <DialogFooter className="flex-row">
@@ -215,7 +269,7 @@ export default function AddItemDialog({ userID }: { userID: string }) {
             render={
               <Button
                 variant="outline"
-                disabled={status === "executing"}
+                disabled={loading}
                 className="flex-1 sm:flex-none"
               >
                 Cancel
@@ -225,10 +279,10 @@ export default function AddItemDialog({ userID }: { userID: string }) {
           <Button
             type="submit"
             onClick={form.handleSubmit(onSubmit)}
-            disabled={status === "executing"}
+            disabled={loading}
             className="flex-1 sm:flex-none"
           >
-            {status === "executing" ? "Adding item..." : "Submit"}
+            {loading ? "Adding item..." : "Submit"}
           </Button>
         </DialogFooter>
       </DialogContent>
