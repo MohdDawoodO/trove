@@ -23,13 +23,13 @@ export default async function AppPage() {
 
   if (!wishlistedItems.length) {
     return (
-      <div className="relative mt-12 flex flex-1 flex-col items-center gap-6">
-        <div className="flex flex-col items-center justify-center gap-2">
+      <div className="relative mt-12 flex flex-1 flex-col items-center gap-8">
+        <div className="flex w-full flex-col items-center justify-center gap-1">
           <DotLottieReact
             data={emptyBox}
             loop
             autoplay
-            className="mx- aspect-square w-full max-w-sm"
+            className="aspect-square w-full max-w-sm"
           />
           <p className="text-muted-foreground">Your wishlist is empty.</p>
         </div>
