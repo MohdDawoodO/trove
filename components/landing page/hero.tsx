@@ -6,8 +6,9 @@ import Image from "next/image";
 import onlineWishlist from "@/public/media/online-wishlist.svg";
 import background from "@/public/media/background.png";
 import AuthDialog from "@/components/auth/auth-dialog";
+import { redirect } from "next/navigation";
 
-export default function HeroSection() {
+export default function HeroSection({ loggedIn }: { loggedIn?: boolean }) {
   const [heading, setHeading] = useState("");
   const [description, setDescription] = useState("");
 
@@ -65,7 +66,10 @@ export default function HeroSection() {
             {description}
           </p>
         </div>
-        <AuthDialog className="w-full max-w-xs sm:py-4 sm:text-base">
+        <AuthDialog
+          onClick={() => (loggedIn ? redirect("/app") : "")}
+          className="w-full max-w-xs sm:py-4 sm:text-base"
+        >
           Get Started
         </AuthDialog>
       </div>

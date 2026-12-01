@@ -1,0 +1,1 @@
+ALTER TABLE "item" ALTER COLUMN "sourceLink" DROP NOT NULL;

@@ -9,7 +9,8 @@ export default async function AppLayout({ children }: PropsWithChildren) {
 
   return (
     <div className="flex min-h-screen flex-col gap-8">
-      <AppNav image={session.user.image} name={session.user.name} /> {children}
+      <AppNav image={session.user.image} name={session.user.name} />
+      {children}
     </div>
   );
 }

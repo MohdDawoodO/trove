@@ -17,7 +17,12 @@ export default function AuthDialog({
   children,
   secondary,
   className,
-}: PropsWithChildren<{ className?: string; secondary?: boolean }>) {
+  onClick,
+}: PropsWithChildren<{
+  className?: string;
+  secondary?: boolean;
+  onClick?: () => void;
+}>) {
   return (
     <Dialog>
       <DialogTrigger
@@ -25,6 +30,7 @@ export default function AuthDialog({
           <Button
             className={className}
             variant={secondary ? "secondary" : "default"}
+            onClick={onClick}
           >
             {children}
           </Button>

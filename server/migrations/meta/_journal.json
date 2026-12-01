@@ -36,6 +36,13 @@
       "when": 1796102094145,
       "tag": "0004_optimal_night_nurse",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796118556714,
+      "tag": "0005_purple_crystal",
+      "breakpoints": true
     }
   ]
 }

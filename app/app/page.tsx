@@ -7,6 +7,7 @@ import { items } from "@/server/schema";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import emptyBox from "@/public/media/empty box.json";
 import { Button } from "@/components/ui/button";
+import ItemCard from "@/components/item/item-card";
 
 export const instant = false;
 
@@ -19,6 +20,8 @@ export default async function AppPage() {
 
   const wishlistedItems = await db.query.items.findMany({
     where: eq(items.userID, session.user.id),
+    columns: { id: true, name: true, sourceLink: true, imageURL: true },
+    orderBy: (items, { desc }) => [desc(items.id)],
   });
 
   if (!wishlistedItems.length) {
@@ -41,8 +44,20 @@ export default async function AppPage() {
   }
 
   return (
-    <div className="relative flex-1">
-      items <AddItemDialog />
+    <div className="flex-1">
+      <div className="mobile:grid-cols-2 grid w-full grid-cols-1 gap-4 pb-12 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
+        {wishlistedItems.map((item) => (
+          <ItemCard
+            key={item.id}
+            itemName={item.name}
+            image={item.imageURL}
+            sourceLink={item.sourceLink}
+          />
+        ))}
+      </div>
+      <div className="pointer-events-none fixed top-0 left-1/2 h-full w-full max-w-7xl -translate-x-1/2">
+        <AddItemDialog />
+      </div>
     </div>
   );
 }

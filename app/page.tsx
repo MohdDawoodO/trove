@@ -12,8 +12,8 @@ export default async function Home() {
   return (
     <div>
       <div className="flex min-h-screen flex-col">
-        <HomeNav />
-        <HeroSection />
+        <HomeNav loggedIn={!!session} />
+        <HeroSection loggedIn={!!session} />
       </div>
       <FeaturesSection />
       <SessionRedirect session={session} />

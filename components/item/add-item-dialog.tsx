@@ -133,7 +133,11 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
       }}
     >
       <DialogTrigger
-        className={!render ? "absolute right-0 bottom-12" : ""}
+        className={
+          !render
+            ? "pointer-events-auto fixed right-4 bottom-12 2xl:right-0"
+            : ""
+        }
         render={
           render ? (
             render

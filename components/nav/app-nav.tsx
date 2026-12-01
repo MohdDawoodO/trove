@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/input-group";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   ChangeNameDialog,
   ChangeNameDialogTrigger,
@@ -47,7 +46,13 @@ export default function AppNav({
 
   return (
     <header>
-      <nav className="bg-background relative z-10 flex items-center justify-between py-4">
+      <div className="mt-2 flex min-h-[8vh] items-center justify-center sm:mt-0 sm:min-h-[10vh]">
+        <h2 className="text-center text-xl sm:text-2xl">
+          Welcome back, <span className="text-primary font-bold">{name}!</span>
+        </h2>
+      </div>
+
+      <nav className="bg-background relative z-10 flex items-center justify-between">
         {!open && (
           <Link href="/app">
             <h1 className="cursor-pointer text-xl font-bold hover:opacity-90 sm:text-2xl">
@@ -126,24 +131,6 @@ export default function AppNav({
           </div>
         )}
       </nav>
-
-      <AnimatePresence mode="popLayout">
-        {!searchInput && (
-          <motion.div
-            initial={{ opacity: 0, y: "-100px" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "-100px" }}
-            transition={{ duration: 0.2 }}
-
-            className="flex min-h-[10vh] items-center justify-center"
-          >
-            <h2 className="text-center text-xl sm:text-2xl">
-              Welcome back,{" "}
-              <span className="text-primary font-bold">{name}!</span>
-            </h2>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }
