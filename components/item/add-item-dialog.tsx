@@ -56,7 +56,7 @@ export default function AddItemDialog() {
       imageID: "",
       imageURL: "",
       price: 0,
-      sourceLink: "",
+      sourceLink: undefined,
     },
   });
 
@@ -230,6 +230,7 @@ export default function AddItemDialog() {
                       onCheckedChange={field.onChange}
                       checked={field.value}
                       id="favorite"
+                      className="cursor-pointer"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -247,6 +248,14 @@ export default function AddItemDialog() {
                   <FieldLabel htmlFor="item-price">Source Link</FieldLabel>
                   <Input
                     {...field}
+                    value={field.value || ""}
+                    onChange={(e) => {
+                      if (!e.target.value) {
+                        form.setValue("sourceLink", undefined);
+                        return;
+                      }
+                      form.setValue("sourceLink", e.target.value);
+                    }}
                     aria-invalid={fieldState.invalid}
                     placeholder="https://amazon.com/item-xyz (optional)"
                     autoComplete="name"
