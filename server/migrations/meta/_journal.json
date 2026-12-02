@@ -43,6 +43,13 @@
       "when": 1796118556714,
       "tag": "0005_purple_crystal",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796189362799,
+      "tag": "0006_purple_mauler",
+      "breakpoints": true
     }
   ]
 }

@@ -17,6 +17,8 @@ import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
 import EditItemDialog from "@/components/item/edit-item-dialog";
 import DeleteItemDialog from "@/components/item/delete-item-dialog";
 import { ButtonGroup } from "@/components/ui/button-group";
+import { Checkbox } from "@/components/ui/checkbox";
+import { checkItemHandler } from "@/server/actions/check-item-handler";
 
 export default function ItemCard({
   id,
@@ -25,15 +27,18 @@ export default function ItemCard({
   image,
   sourceLink,
   price,
+  checked: purchased,
 }: {
   id: number;
   favorite: boolean;
   price: number;
   itemName: string;
   image: string;
+  checked: boolean;
   sourceLink: string | undefined | null;
 }) {
   const [liked, setLiked] = useState(favorite);
+  const [checked, setChecked] = useState(purchased);
 
   return (
     <Card className="flex-1 gap-2 pt-0 pb-3 duration-200 hover:scale-102">
@@ -46,7 +51,14 @@ export default function ItemCard({
           loading="eager"
           className="pointer-events-none aspect-square w-full object-cover"
         />
-        <Badge className="absolute bottom-1.25 left-1">${price}</Badge>
+        <Badge
+          className={cn(
+            "absolute bottom-1.25 left-1",
+            checked && "line-through",
+          )}
+        >
+          ${price}
+        </Badge>
         <ButtonGroup className="absolute top-1.25 right-1">
           <EditItemDialog
             itemID={id}
@@ -71,6 +83,19 @@ export default function ItemCard({
               "fill-background duration-200",
               liked && "text-primary fill-primary",
             )}
+          />
+        </Button>
+        <Button
+          className="absolute top-1.25 left-1 h-7 w-7"
+          size="icon-sm"
+          variant="outline"
+        >
+          <Checkbox
+            checked={checked}
+            onCheckedChange={async (e) => {
+              setChecked(e);
+              await checkItemHandler(id);
+            }}
           />
         </Button>
       </div>

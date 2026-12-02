@@ -1,0 +1,1 @@
+ALTER TABLE "item" ADD COLUMN "checked" boolean DEFAULT false NOT NULL;

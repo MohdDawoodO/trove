@@ -58,6 +58,7 @@ export default async function AppPage() {
             price={item.price}
             image={item.imageURL}
             sourceLink={item.sourceLink}
+            checked={item.checked}
           />
         ))}
       </div>

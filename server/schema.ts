@@ -56,4 +56,5 @@ export const items = pgTable("item", {
   imageURL: text("image").notNull(),
   imageID: text("imageID").notNull(),
   sourceLink: text("sourceLink"),
+  checked: boolean("checked").default(false).notNull(),
 });
