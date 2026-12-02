@@ -243,6 +243,8 @@ export default function EditItemDialog({
                   <FieldLabel htmlFor="item-price">Source Link</FieldLabel>
                   <Input
                     {...field}
+                    value={field.value || ""}
+                    onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
                     placeholder="https://amazon.com/item-xyz (optional)"
                     autoComplete="name"

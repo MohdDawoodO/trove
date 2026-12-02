@@ -7,7 +7,7 @@ import { items } from "@/server/schema";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import emptyBox from "@/public/media/empty box.json";
 import { Button } from "@/components/ui/button";
-import ItemCard from "@/components/item/item-card";
+import ItemsGrid from "@/components/item/items-grid";
 
 export const instant = false;
 
@@ -48,20 +48,8 @@ export default async function AppPage() {
 
   return (
     <div className="flex-1">
-      <div className="mobile:grid-cols-2 grid w-full grid-cols-1 gap-4 pb-12 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
-        {wishlistedItems.map((item) => (
-          <ItemCard
-            key={item.id}
-            id={item.id}
-            favorite={item.favorite}
-            itemName={item.name}
-            price={item.price}
-            image={item.imageURL}
-            sourceLink={item.sourceLink}
-            checked={item.checked}
-          />
-        ))}
-      </div>
+      <ItemsGrid wishlistedItems={wishlistedItems} />
+
       <div className="pointer-events-none fixed top-0 left-1/2 h-full w-full max-w-7xl -translate-x-1/2">
         <AddItemDialog />
       </div>

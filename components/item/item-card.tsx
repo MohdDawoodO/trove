@@ -59,6 +59,19 @@ export default function ItemCard({
         >
           ${price}
         </Badge>
+        <Button
+          className="absolute top-1.25 left-1 h-7 w-7"
+          size="icon-sm"
+          variant="outline"
+        >
+          <Checkbox
+            checked={checked}
+            onCheckedChange={async (e) => {
+              setChecked(e);
+              await checkItemHandler(id);
+            }}
+          />
+        </Button>
         <ButtonGroup className="absolute top-1.25 right-1">
           <EditItemDialog
             itemID={id}
@@ -83,19 +96,6 @@ export default function ItemCard({
               "fill-background duration-200",
               liked && "text-primary fill-primary",
             )}
-          />
-        </Button>
-        <Button
-          className="absolute top-1.25 left-1 h-7 w-7"
-          size="icon-sm"
-          variant="outline"
-        >
-          <Checkbox
-            checked={checked}
-            onCheckedChange={async (e) => {
-              setChecked(e);
-              await checkItemHandler(id);
-            }}
           />
         </Button>
       </div>
