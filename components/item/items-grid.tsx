@@ -2,7 +2,7 @@
 
 import ItemCard from "@/components/item/item-card";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Separator } from "@/components/ui/separator";
 
 type WishlistedItems = {
@@ -20,10 +20,16 @@ export default function ItemsGrid({
 }: {
   wishlistedItems: WishlistedItems;
 }) {
-  const [itemsToShow, setItemsToShow] = useState(wishlistedItems.slice(0, 10));
+  const [itemsToShow, setItemsToShow] = useState<WishlistedItems>([]);
+
+  useEffect(() => {
+    (async function setState() {
+      setItemsToShow(wishlistedItems.slice(0, 10));
+    })();
+  }, [wishlistedItems]);
 
   return (
-    <div className="flex flex-col gap-2 pb-12 sm:gap-2">
+    <div className="flex flex-col gap-2 pb-24 sm:gap-2">
       <h2 className="text-xl font-medium">Your Wishlists!</h2>
       <div className="mobile:grid-cols-2 grid w-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
         {itemsToShow.map((item) => (

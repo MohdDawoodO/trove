@@ -6,13 +6,14 @@ import { db } from "@/server";
 import { eq } from "drizzle-orm";
 import { users } from "@/server/schema";
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
 
 const action = createSafeActionClient();
 
 export const updateSavings = action
   .inputSchema(
     z.object({
-      savings: z.number().min(1),
+      savings: z.number(),
     }),
   )
   .action(async ({ parsedInput: { savings } }) => {
@@ -27,9 +28,14 @@ export const updateSavings = action
 
       if (!user) return;
 
-      await db.update(users).set({
-        monthlySavings: savings,
-      });
+      await db
+        .update(users)
+        .set({
+          monthlySavings: savings,
+        })
+        .where(eq(users.id, session.user.id));
+
+      revalidatePath("/app");
     } catch (err) {
       console.log(err);
       return;

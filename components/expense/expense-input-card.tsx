@@ -39,6 +39,7 @@ export default function ExpenseInputCard({
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (status === "executing" || savings === 0) return;
             execute({ savings });
           }}
         >
