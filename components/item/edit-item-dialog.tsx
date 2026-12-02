@@ -2,6 +2,7 @@
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -153,11 +154,7 @@ export default function EditItemDialog({
     >
       <DialogTrigger
         render={
-          <Button
-            className="absolute top-1.25 right-1"
-            size="icon-sm"
-            variant="outline"
-          >
+          <Button size="icon-sm" variant="outline">
             <EditIcon />
           </Button>
         }
@@ -208,37 +205,35 @@ export default function EditItemDialog({
                 </Field>
               )}
             />
-            <div className="flex gap-12">
-              <Controller
-                name="price"
-                control={form.control}
-                disabled={loading}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="item-price">Price</FieldLabel>
-                    <InputGroup>
-                      <InputGroupInput
-                        {...field}
-                        value={field.value as string}
-                        aria-invalid={fieldState.invalid}
-                        placeholder="John Doe"
-                        autoComplete="name"
-                        id="price"
-                        type="number"
-                        min={0}
-                        className="[&::-webkit-inner-spin-button]:appearance-none"
-                      />
-                      <InputGroupAddon>
-                        <DollarSignIcon />
-                      </InputGroupAddon>
-                    </InputGroup>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-            </div>
+            <Controller
+              name="price"
+              control={form.control}
+              disabled={loading}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="item-price">Price</FieldLabel>
+                  <InputGroup>
+                    <InputGroupInput
+                      {...field}
+                      value={field.value as string}
+                      aria-invalid={fieldState.invalid}
+                      placeholder="John Doe"
+                      autoComplete="name"
+                      id="price"
+                      type="number"
+                      min={0}
+                      className="[&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <InputGroupAddon>
+                      <DollarSignIcon />
+                    </InputGroupAddon>
+                  </InputGroup>
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
             <Controller
               name="sourceLink"
               control={form.control}
@@ -266,13 +261,17 @@ export default function EditItemDialog({
         {success && <SuccessMessage>{success}</SuccessMessage>}
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <DialogFooter className="flex-row">
-          <Button
-            variant="destructive"
-            disabled={loading}
-            className="flex-1 sm:flex-none"
-          >
-            Delete
-          </Button>
+          <DialogClose
+            render={
+              <Button
+                variant="outline"
+                disabled={loading}
+                className="flex-1 sm:flex-none"
+              >
+                Close
+              </Button>
+            }
+          />
 
           <Button
             type="submit"

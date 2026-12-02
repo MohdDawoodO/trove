@@ -15,6 +15,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
 import EditItemDialog from "@/components/item/edit-item-dialog";
+import DeleteItemDialog from "@/components/item/delete-item-dialog";
+import { ButtonGroup } from "@/components/ui/button-group";
 
 export default function ItemCard({
   id,
@@ -45,13 +47,16 @@ export default function ItemCard({
           className="pointer-events-none aspect-square w-full object-cover"
         />
         <Badge className="absolute bottom-1.25 left-1">${price}</Badge>
-        <EditItemDialog
-          itemID={id}
-          price={price}
-          sourceLink={sourceLink!}
-          name={itemName}
-          imageURL={image}
-        />
+        <ButtonGroup className="absolute top-1.25 right-1">
+          <EditItemDialog
+            itemID={id}
+            price={price}
+            sourceLink={sourceLink!}
+            name={itemName}
+            imageURL={image}
+          />
+          <DeleteItemDialog itemID={id} />
+        </ButtonGroup>
         <Button
           className="absolute right-1 bottom-1.25 rounded-full"
           size="icon-sm"
