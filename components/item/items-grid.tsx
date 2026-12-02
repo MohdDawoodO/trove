@@ -39,22 +39,25 @@ export default function ItemsGrid({
           />
         ))}
       </div>
-      <div className="mt-8 flex w-full items-center gap-4">
-        <Separator className="flex-1" />
-        <Button
-          className="w-fit self-center rounded-full font-semibold"
-          onClick={() => {
-            if (itemsToShow.length > 10) {
-              setItemsToShow(wishlistedItems.slice(0, 10));
-            } else {
-              setItemsToShow(wishlistedItems);
-            }
-          }}
-        >
-          {itemsToShow.length > 10 ? "View less" : "View more"}
-        </Button>
-        <Separator className="flex-1" />
-      </div>
+
+      {wishlistedItems.length > 10 && (
+        <div className="mt-8 flex w-full items-center gap-4">
+          <Separator className="flex-1" />
+          <Button
+            className="w-fit self-center rounded-full font-semibold"
+            onClick={() => {
+              if (itemsToShow.length > 10) {
+                setItemsToShow(wishlistedItems.slice(0, 10));
+              } else {
+                setItemsToShow(wishlistedItems);
+              }
+            }}
+          >
+            {itemsToShow.length > 10 ? "View less" : "View more"}
+          </Button>
+          <Separator className="flex-1" />
+        </div>
+      )}
     </div>
   );
 }
