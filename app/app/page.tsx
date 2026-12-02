@@ -51,8 +51,8 @@ export default async function AppPage() {
   return (
     <div className="flex-1">
       <ItemsGrid wishlistedItems={wishlistedItems} />
-      <div className="flex flex-col gap-4 pb-24">
-        <h2 className="text-xl font-medium">Savings Timeline</h2>
+      <div className="flex flex-col gap-4 pb-12">
+        <h2 className="text-lg font-medium sm:text-xl">Savings Timeline</h2>
         <div className="flex flex-col gap-4 sm:flex-row-reverse">
           <ExpenseInputCard monthlySavings={session.user.monthlySavings} />
           <ExpenseTimelineCard monthlySavings={session.user.monthlySavings} />

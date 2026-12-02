@@ -30,7 +30,7 @@ export default function ItemsGrid({
 
   return (
     <div className="flex flex-col gap-2 pb-24 sm:gap-2">
-      <h2 className="text-xl font-medium">Your Wishlists!</h2>
+      <h2 className="text-lg font-medium sm:text-xl">Your Wishlists!</h2>
       <div className="mobile:grid-cols-2 grid w-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
         {itemsToShow.map((item) => (
           <ItemCard

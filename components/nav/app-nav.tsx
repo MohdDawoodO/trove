@@ -54,11 +54,9 @@ export default function AppNav({
 
       <nav className="bg-background relative z-10 flex items-center justify-between">
         {!open && (
-          <Link href="/app">
-            <h1 className="cursor-pointer text-xl font-bold hover:opacity-90 sm:text-2xl">
-              Trove
-            </h1>
-          </Link>
+          <h1 className="cursor-pointer text-xl font-bold sm:text-2xl">
+            Trove
+          </h1>
         )}
 
         <div
