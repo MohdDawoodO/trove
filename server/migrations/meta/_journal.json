@@ -50,6 +50,13 @@
       "when": 1796189362799,
       "tag": "0006_purple_mauler",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796197569724,
+      "tag": "0007_regular_white_tiger",
+      "breakpoints": true
     }
   ]
 }

@@ -34,6 +34,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       token.name = dbUser.name;
       token.email = dbUser.email;
       token.image = dbUser.image;
+      token.monthlySavings = dbUser.monthlySavings;
 
       return token;
     },
@@ -46,6 +47,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.name = token.name as string;
         session.user.email = token.email as string;
         session.user.image = token.image as string;
+        session.user.monthlySavings = token.monthlySavings as number;
       }
 
       return session;

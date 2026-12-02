@@ -5,6 +5,7 @@ export type ExtendedUser = DefaultSession["user"] & {
   name: string;
   email: string;
   image: string;
+  monthlySavings: number;
 };
 
 declare module "next-auth" {

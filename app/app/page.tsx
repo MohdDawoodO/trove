@@ -8,6 +8,8 @@ import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import emptyBox from "@/public/media/empty box.json";
 import { Button } from "@/components/ui/button";
 import ItemsGrid from "@/components/item/items-grid";
+import ExpenseInputCard from "@/components/expense/expense-input-card";
+import ExpenseTimelineCard from "@/components/expense/expense-timeline-card";
 
 export const instant = false;
 
@@ -49,6 +51,13 @@ export default async function AppPage() {
   return (
     <div className="flex-1">
       <ItemsGrid wishlistedItems={wishlistedItems} />
+      <div className="flex flex-col gap-4 pb-24">
+        <h2 className="text-xl font-medium">Savings Timeline</h2>
+        <div className="flex flex-col gap-4 sm:flex-row-reverse">
+          <ExpenseInputCard monthlySavings={session.user.monthlySavings} />
+          <ExpenseTimelineCard monthlySavings={session.user.monthlySavings} />
+        </div>
+      </div>
 
       <div className="pointer-events-none fixed top-0 left-1/2 h-full w-full max-w-7xl -translate-x-1/2">
         <AddItemDialog />

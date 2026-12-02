@@ -1,0 +1,68 @@
+"use client";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { DollarSignIcon, LoaderIcon, SaveIcon } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
+import { useState } from "react";
+import { useAction } from "next-safe-action/hooks";
+import { updateSavings } from "@/server/actions/update-savings";
+
+export default function ExpenseInputCard({
+  monthlySavings,
+}: {
+  monthlySavings: number;
+}) {
+  const [savings, setSavings] = useState(monthlySavings);
+
+  const { execute, status } = useAction(updateSavings);
+
+  return (
+    <Card className="flex-1">
+      <CardHeader>
+        <CardTitle>Monthly Savings</CardTitle>
+        <CardDescription>
+          Enter how much you save each month to track your timeline.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            execute({ savings });
+          }}
+        >
+          <InputGroup>
+            <InputGroupInput
+              type="number"
+              className="[&::-webkit-inner-spin-button]:appearance-none"
+              min={0}
+              value={savings}
+              onChange={(e) => setSavings(Number(e.target.value))}
+            />
+            <InputGroupButton size="icon-sm" type="submit">
+              {status === "executing" ? (
+                <LoaderIcon className="animate-spin" />
+              ) : (
+                <SaveIcon className="text-muted-foreground" />
+              )}
+            </InputGroupButton>
+            <InputGroupAddon>
+              <DollarSignIcon />
+            </InputGroupAddon>
+          </InputGroup>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}

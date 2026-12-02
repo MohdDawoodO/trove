@@ -23,7 +23,7 @@ export default function ItemsGrid({
   const [itemsToShow, setItemsToShow] = useState(wishlistedItems.slice(0, 10));
 
   return (
-    <div className="flex flex-col gap-2 pb-12">
+    <div className="flex flex-col gap-2 pb-12 sm:gap-2">
       <h2 className="text-xl font-medium">Your Wishlists!</h2>
       <div className="mobile:grid-cols-2 grid w-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
         {itemsToShow.map((item) => (

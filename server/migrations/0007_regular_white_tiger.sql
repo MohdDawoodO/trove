@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "monthlySavings" integer DEFAULT 0 NOT NULL;
