@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ArrowLeftIcon, LogOutIcon, SearchIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 

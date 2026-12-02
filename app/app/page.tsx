@@ -13,7 +13,23 @@ import ExpenseTimelineCard from "@/components/expense/expense-timeline-card";
 
 export const instant = false;
 
+type TimelineType = {
+  month: number;
+  item: {
+    id: number;
+    name: string;
+    price: number;
+    favorite: boolean;
+    imageURL: string;
+    sourceLink: string | null;
+    checked: boolean;
+  };
+};
+
 export default async function AppPage() {
+  let moneySaved = 0;
+  const timeline: TimelineType[] = [];
+
   const session = await auth();
 
   if (!session) {
@@ -28,6 +44,50 @@ export default async function AppPage() {
     },
     orderBy: (items, { desc }) => [desc(items.id)],
   });
+
+  const savings = session.user.monthlySavings;
+
+  const itemsToPurchase = wishlistedItems.filter((a) => !a.checked);
+
+  const totalCost = itemsToPurchase
+    .map((a) => a.price)
+    .reduce((acc, price) => acc + price);
+
+  const sortedItemsByPrice = itemsToPurchase.sort((a, b) => a.price - b.price);
+
+  let sortedItems = sortedItemsByPrice.sort(
+    (a, b) => Number(b.favorite) - Number(a.favorite),
+  );
+
+  const avgMonths = Math.floor(totalCost / savings) + 1;
+
+  function timelineMaker() {
+    for (let i = 1; i <= avgMonths; i++) {
+      let purchasedItem: TimelineType;
+
+      moneySaved = moneySaved + savings;
+      const nextItem = sortedItems.find((a) => !a.checked);
+
+      if (!nextItem) return;
+
+      if (nextItem.price < moneySaved) {
+        moneySaved = moneySaved - nextItem.price;
+
+        sortedItems = sortedItems.map((a) => {
+          if (a.id === nextItem.id) {
+            return { ...a, checked: true };
+          }
+          return a;
+        });
+
+        purchasedItem = { month: i, item: nextItem };
+
+        timeline.push(purchasedItem);
+      }
+    }
+  }
+
+  timelineMaker();
 
   if (!wishlistedItems.length) {
     return (

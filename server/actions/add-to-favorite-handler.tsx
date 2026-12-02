@@ -4,6 +4,7 @@ import { auth } from "@/server/auth";
 import { db } from "@/server";
 import { and, eq } from "drizzle-orm";
 import { items, users } from "@/server/schema";
+import { revalidatePath } from "next/cache";
 
 export async function addToFavoriteHandler(itemID: number) {
   try {
@@ -31,7 +32,7 @@ export async function addToFavoriteHandler(itemID: number) {
       .set({ favorite: !liked })
       .where(eq(items.id, itemID));
 
-    return;
+    revalidatePath("/app");
   } catch (err) {
     console.log(err);
     return;
