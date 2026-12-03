@@ -18,7 +18,7 @@ import { useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { updateSavings } from "@/server/actions/update-savings";
 
-export default function ExpenseInputCard({
+export default function SavingsInputCard({
   monthlySavings,
 }: {
   monthlySavings: number;
@@ -28,7 +28,7 @@ export default function ExpenseInputCard({
   const { execute, status } = useAction(updateSavings);
 
   return (
-    <Card className="flex-1">
+    <Card className="h-fit flex-1">
       <CardHeader>
         <CardTitle>Monthly Savings</CardTitle>
         <CardDescription>

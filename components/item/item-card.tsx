@@ -11,7 +11,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HeartIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
 import EditItemDialog from "@/components/item/edit-item-dialog";
@@ -40,12 +40,19 @@ export default function ItemCard({
   const [liked, setLiked] = useState(favorite);
   const [checked, setChecked] = useState(purchased);
 
+  useEffect(() => {
+    (async function setState() {
+      setLiked(favorite);
+      setChecked(purchased);
+    })();
+  }, [favorite, purchased]);
+
   return (
     <Card className="flex-1 gap-2 pt-0 pb-3 duration-200 hover:scale-102">
       <div className="relative">
         <Image
           src={image}
-          alt="illustration"
+          alt={itemName}
           width={400}
           height={400}
           loading="eager"
