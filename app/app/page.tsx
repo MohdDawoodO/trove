@@ -13,22 +13,9 @@ import ExpenseTimelineCard from "@/components/expense/expense-timeline-card";
 
 export const instant = false;
 
-type TimelineType = {
-  month: number;
-  item: {
-    id: number;
-    name: string;
-    price: number;
-    favorite: boolean;
-    imageURL: string;
-    sourceLink: string | null;
-    checked: boolean;
-  };
-};
-
 export default async function AppPage() {
+  let lastPurchasedMonth = 0;
   let moneySaved = 0;
-  const timeline: TimelineType[] = [];
 
   const session = await auth();
 
@@ -49,45 +36,21 @@ export default async function AppPage() {
 
   const itemsToPurchase = wishlistedItems.filter((a) => !a.checked);
 
-  const totalCost = itemsToPurchase
-    .map((a) => a.price)
-    .reduce((acc, price) => acc + price);
-
   const sortedItemsByPrice = itemsToPurchase.sort((a, b) => a.price - b.price);
 
-  let sortedItems = sortedItemsByPrice.sort(
+  const sortedItems = sortedItemsByPrice.sort(
     (a, b) => Number(b.favorite) - Number(a.favorite),
   );
 
-  const avgMonths = Math.floor(totalCost / savings) + 1;
+  const timeline = sortedItems.map((item) => {
+    const timeTaken = (item.price - moneySaved) / savings;
+    lastPurchasedMonth = Math.ceil(lastPurchasedMonth + timeTaken);
+    moneySaved = Math.ceil(timeTaken) * savings - item.price;
 
-  function timelineMaker() {
-    for (let i = 1; i <= avgMonths; i++) {
-      let purchasedItem: TimelineType;
+    return { month: lastPurchasedMonth, item };
+  });
 
-      moneySaved = moneySaved + savings;
-      const nextItem = sortedItems.find((a) => !a.checked);
-
-      if (!nextItem) return;
-
-      if (nextItem.price < moneySaved) {
-        moneySaved = moneySaved - nextItem.price;
-
-        sortedItems = sortedItems.map((a) => {
-          if (a.id === nextItem.id) {
-            return { ...a, checked: true };
-          }
-          return a;
-        });
-
-        purchasedItem = { month: i, item: nextItem };
-
-        timeline.push(purchasedItem);
-      }
-    }
-  }
-
-  timelineMaker();
+  console.log(timeline)
 
   if (!wishlistedItems.length) {
     return (
