@@ -24,6 +24,7 @@ export default function SavingsInputCard({
   monthlySavings: number;
 }) {
   const [savings, setSavings] = useState(monthlySavings);
+  const [inputValue, setInputValue] = useState(String(savings));
 
   const { execute, status } = useAction(updateSavings);
 
@@ -39,7 +40,8 @@ export default function SavingsInputCard({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (status === "executing" || savings === 0) return;
+
+            if (status === "executing" || savings <= 0) return;
             execute({ savings });
           }}
         >
@@ -48,8 +50,12 @@ export default function SavingsInputCard({
               type="number"
               className="[&::-webkit-inner-spin-button]:appearance-none"
               min={0}
-              value={savings}
-              onChange={(e) => setSavings(Number(e.target.value))}
+              placeholder="0"
+              value={inputValue}
+              onChange={(e) => {
+                setInputValue(e.target.value);
+                setSavings(Number(e.target.value));
+              }}
             />
             <InputGroupButton size="icon-sm" type="submit">
               {status === "executing" ? (

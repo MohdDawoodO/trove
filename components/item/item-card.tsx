@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { HeartIcon } from "lucide-react";
+import { HeartIcon, SquareArrowUpRightExitIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
@@ -112,11 +112,11 @@ export default function ItemCard({
           {sourceLink && (
             <CardDescription className="line-clamp-1 text-sm">
               <Link
-                href={sourceLink}
-                className="hover:underline"
                 target="_blank"
+                href={sourceLink}
+                className="text-muted-foreground flex items-center gap-2 text-xs hover:underline"
               >
-                {sourceLink}
+                Shop this item <SquareArrowUpRightExitIcon size={12} />
               </Link>
             </CardDescription>
           )}

@@ -29,7 +29,6 @@ export default async function AppPage() {
   }[] = [];
 
   let lastPurchasedMonth = 0;
-  let moneySaved = 0;
 
   const session = await auth();
 
@@ -45,28 +44,6 @@ export default async function AppPage() {
     },
     orderBy: (items, { desc }) => [desc(items.id)],
   });
-
-  const savings = session.user.monthlySavings;
-
-  const itemsToPurchase = wishlistedItems.filter((a) => !a.checked);
-
-  const sortedItemsByPrice = itemsToPurchase.sort((a, b) => a.price - b.price);
-
-  const sortedItems = sortedItemsByPrice.sort(
-    (a, b) => Number(b.favorite) - Number(a.favorite),
-  );
-
-  function timelineMaker() {
-    timeline = sortedItems.map((item) => {
-      const timeTaken = (item.price - moneySaved) / savings;
-      lastPurchasedMonth = Math.ceil(lastPurchasedMonth + timeTaken);
-      moneySaved = Math.ceil(timeTaken) * savings - item.price;
-
-      return { month: lastPurchasedMonth, item };
-    });
-  }
-
-  timelineMaker();
 
   if (!wishlistedItems.length) {
     return (
@@ -86,6 +63,31 @@ export default async function AppPage() {
       </div>
     );
   }
+
+  const savings = session.user.monthlySavings;
+
+  const itemsToPurchase = wishlistedItems.filter((a) => !a.checked);
+
+  const sortedItems = itemsToPurchase
+    .sort((a, b) => a.price - b.price)
+    .sort((a, b) => Number(b.favorite) - Number(a.favorite));
+
+  function timelineMaker() {
+    timeline = sortedItems.map((item) => {
+      const itemCosting = item.price;
+
+      const timeTaken = itemCosting / savings;
+      lastPurchasedMonth = lastPurchasedMonth + timeTaken;
+
+      return { month: Math.ceil(lastPurchasedMonth), item };
+    });
+  }
+
+  timelineMaker();
+
+  const totalPrice = sortedItems
+    .map((item) => item.price)
+    .reduce((acc, price) => acc + price);
 
   return (
     <div className="flex-1">

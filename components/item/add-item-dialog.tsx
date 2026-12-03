@@ -187,7 +187,7 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
                   <Input
                     {...field}
                     aria-invalid={fieldState.invalid}
-                    placeholder="John Doe"
+                    placeholder="Enter your item's name"
                     autoComplete="name"
                     id="item-name"
                   />
@@ -210,7 +210,7 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
                         {...field}
                         value={field.value as string}
                         aria-invalid={fieldState.invalid}
-                        placeholder="John Doe"
+                        placeholder="0"
                         autoComplete="name"
                         id="price"
                         type="number"
