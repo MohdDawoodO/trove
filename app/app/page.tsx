@@ -15,21 +15,6 @@ import { Card, CardContent } from "@/components/ui/card";
 export const instant = false;
 
 export default async function AppPage() {
-  let timeline: {
-    month: number;
-    item: {
-      id: number;
-      name: string;
-      price: number;
-      favorite: boolean;
-      imageURL: string;
-      sourceLink: string | null;
-      checked: boolean;
-    };
-  }[] = [];
-
-  let lastPurchasedMonth = 0;
-
   const session = await auth();
 
   if (!session) {
@@ -63,6 +48,20 @@ export default async function AppPage() {
       </div>
     );
   }
+  let timeline: {
+    month: number;
+    item: {
+      id: number;
+      name: string;
+      price: number;
+      favorite: boolean;
+      imageURL: string;
+      sourceLink: string | null;
+      checked: boolean;
+    };
+  }[] = [];
+
+  let lastPurchasedMonth = 0;
 
   const savings = session.user.monthlySavings;
 
@@ -73,6 +72,8 @@ export default async function AppPage() {
     .sort((a, b) => Number(b.favorite) - Number(a.favorite));
 
   function timelineMaker() {
+    if (!savings) return;
+
     timeline = sortedItems.map((item) => {
       const itemCosting = item.price;
 
