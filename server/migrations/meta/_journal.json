@@ -57,6 +57,27 @@
       "when": 1796197569724,
       "tag": "0007_regular_white_tiger",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796359946578,
+      "tag": "0008_wise_kitty_pryde",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796360082099,
+      "tag": "0009_last_miracleman",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796360107618,
+      "tag": "0010_slimy_talon",
+      "breakpoints": true
     }
   ]
 }
