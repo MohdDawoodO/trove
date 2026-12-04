@@ -4,9 +4,10 @@ import { createSafeActionClient } from "next-safe-action";
 import { auth } from "@/server/auth";
 import { db } from "@/server";
 import { eq } from "drizzle-orm";
-import { items, users } from "@/server/schema";
+import { items, user } from "@/server/schema";
 import { deleteImage } from "@/server/actions/delete-image";
 import { EditItemSchema } from "@/types/edit-item-schema";
+import { headers } from "next/headers";
 
 const action = createSafeActionClient();
 
@@ -21,17 +22,19 @@ export const editItem = action
           return { error: "Invalid Request." };
         }
 
-        const session = await auth();
+        const session = await auth.api.getSession({
+          headers: await headers(),
+        });
 
         if (!session) {
           return { error: "Sign in to perform this action." };
         }
 
-        const user = await db.query.users.findFirst({
-          where: eq(users.id, session.user.id),
+        const dbUser = await db.query.user.findFirst({
+          where: eq(user.id, session.user.id),
         });
 
-        if (!user) {
+        if (!dbUser) {
           return { error: "User not found" };
         }
 

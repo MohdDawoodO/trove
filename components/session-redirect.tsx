@@ -1,13 +1,13 @@
 "use client";
 
-import { Session } from "next-auth";
 import { useEffect } from "react";
 import { redirect } from "next/navigation";
+import { Session, User } from "better-auth";
 
 export default function SessionRedirect({
   session,
 }: {
-  session: Session | null;
+  session: { session: Session; user: User } | null;
 }) {
   useEffect(() => {
     if (!session) return;

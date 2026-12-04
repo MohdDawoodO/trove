@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 import { auth } from "@/server/auth";
 import CheckSession from "@/components/check-session";
 import { db } from "@/server";
-import { users } from "@/server/schema";
+import { user } from "@/server/schema";
 import { eq } from "drizzle-orm";
+import { headers } from "next/headers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -30,11 +31,14 @@ export const instant = false;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   let userExists: boolean = false;
-  const session = await auth();
+
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
   if (session) {
-    userExists = !!(await db.query.users.findFirst({
-      where: eq(users.id, session?.user.id),
+    userExists = !!(await db.query.user.findFirst({
+      where: eq(user.id, session?.user.id),
     }));
   }
 

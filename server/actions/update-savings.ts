@@ -4,9 +4,10 @@ import { createSafeActionClient } from "next-safe-action";
 import { auth } from "@/server/auth";
 import { db } from "@/server";
 import { eq } from "drizzle-orm";
-import { users } from "@/server/schema";
+import { user } from "@/server/schema";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 const action = createSafeActionClient();
 
@@ -18,22 +19,24 @@ export const updateSavings = action
   )
   .action(async ({ parsedInput: { savings } }) => {
     try {
-      const session = await auth();
+      const session = await auth.api.getSession({
+        headers: await headers(),
+      });
 
       if (!session) return;
 
-      const user = await db.query.users.findFirst({
-        where: eq(users.id, session.user.id),
+      const dbUser = await db.query.user.findFirst({
+        where: eq(user.id, session.user.id),
       });
 
-      if (!user) return;
+      if (!dbUser) return;
 
       await db
-        .update(users)
+        .update(user)
         .set({
           monthlySavings: savings,
         })
-        .where(eq(users.id, session.user.id));
+        .where(eq(user.id, session.user.id));
 
       revalidatePath("/app");
     } catch (err) {

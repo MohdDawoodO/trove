@@ -11,11 +11,14 @@ import ItemsGrid from "@/components/item/items-grid";
 import SavingsInputCard from "@/components/expense/savings-input-card";
 import TimelineCard from "@/components/expense/timeline-card";
 import { Card, CardContent } from "@/components/ui/card";
+import { headers } from "next/headers";
 
 export const instant = false;
 
 export default async function AppPage() {
-  const session = await auth();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
   if (!session) {
     redirect("/");
@@ -63,7 +66,7 @@ export default async function AppPage() {
 
   let lastPurchasedMonth = 0;
 
-  const savings = session.user.monthlySavings;
+  const savings = session.user.monthlySavings || 0;
 
   const itemsToPurchase = wishlistedItems.filter((a) => !a.checked);
 
@@ -102,7 +105,7 @@ export default async function AppPage() {
           </p>
         </div>
         <div className="flex flex-col gap-12 md:flex-row-reverse md:gap-4">
-          <SavingsInputCard monthlySavings={session.user.monthlySavings} />
+          <SavingsInputCard monthlySavings={savings} />
           {!savings ? (
             <Card className="flex-2">
               <CardContent className="flex h-full items-center justify-center text-center">

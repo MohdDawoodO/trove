@@ -1,0 +1,1 @@
+ALTER TABLE "user" RENAME COLUMN "monthlySavings" TO "monthly_savings";

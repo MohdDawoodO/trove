@@ -3,20 +3,23 @@
 import { auth } from "@/server/auth";
 import { db } from "@/server";
 import { and, eq } from "drizzle-orm";
-import { items, users } from "@/server/schema";
+import { items, user } from "@/server/schema";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 
 export async function addToFavoriteHandler(itemID: number) {
   try {
-    const session = await auth();
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
 
     if (!session) return;
 
-    const user = await db.query.users.findFirst({
-      where: eq(users.id, session.user.id),
+    const dbUser = await db.query.user.findFirst({
+      where: eq(user.id, session.user.id),
     });
 
-    if (!user) return;
+    if (!dbUser) return;
 
     const item = await db.query.items.findFirst({
       where: and(eq(items.id, itemID), eq(items.userID, session.user.id)),

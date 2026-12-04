@@ -2,9 +2,13 @@ import { PropsWithChildren } from "react";
 import { auth } from "@/server/auth";
 import { redirect } from "next/navigation";
 import AppNav from "@/components/nav/app-nav";
+import { headers } from "next/headers";
 
 export default async function AppLayout({ children }: PropsWithChildren) {
-  const session = await auth();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
   if (!session) redirect("/");
 
   return (

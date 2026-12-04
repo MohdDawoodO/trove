@@ -11,7 +11,8 @@ import { PropsWithChildren } from "react";
 import { Button } from "@/components/ui/button";
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub } from "react-icons/fa";
-import { signIn } from "next-auth/react";
+import { signIn } from "@/server/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function AuthDialog({
   children,
@@ -23,6 +24,8 @@ export default function AuthDialog({
   secondary?: boolean;
   onClick?: () => void;
 }>) {
+  const router = useRouter();
+
   return (
     <Dialog>
       <DialogTrigger
@@ -46,8 +49,15 @@ export default function AuthDialog({
           <Button
             variant="outline"
             className="w-full gap-3 rounded-full p-4.5 text-sm"
-            onClick={() =>
-              signIn("google", { redirect: true, redirectTo: "/app" })
+            onClick={async () =>
+              await signIn.social({
+                provider: "google",
+                fetchOptions: {
+                  onSuccess: () => {
+                    router.push("/app");
+                  },
+                },
+              })
             }
           >
             <FcGoogle className="scale-120" /> Sign In with Google
@@ -55,8 +65,15 @@ export default function AuthDialog({
           <Button
             variant="outline"
             className="w-full gap-3 rounded-full p-4.5 text-sm"
-            onClick={() =>
-              signIn("github", { redirect: true, redirectTo: "/app" })
+            onClick={async () =>
+              await signIn.social({
+                provider: "github",
+                fetchOptions: {
+                  onSuccess: () => {
+                    router.push("/app");
+                  },
+                },
+              })
             }
           >
             <FaGithub className="scale-120" />

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ArrowLeftIcon, LogOutIcon, SearchIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { signOut } from "next-auth/react";
+import { signOut } from "@/server/auth-client";
 import { Button } from "@/components/ui/button";
 
 import {
@@ -22,16 +22,19 @@ import {
   ChangeNameDialog,
   ChangeNameDialogTrigger,
 } from "@/components/profile/name-dialog";
+import { useRouter } from "next/navigation";
 
 export default function AppNav({
   image,
   name,
 }: {
-  image: string;
+  image: string | null | undefined;
   name: string;
 }) {
   const [open, setOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
+
+  const router = useRouter();
 
   useEffect(() => {
     function resizeFn() {
@@ -106,7 +109,7 @@ export default function AppNav({
               <DropdownMenu>
                 <DropdownMenuTrigger className="cursor-pointer">
                   <Avatar>
-                    <AvatarImage src={image} />
+                    <AvatarImage src={image!} />
                     <AvatarFallback>{name.charAt(0)}</AvatarFallback>
                   </Avatar>
                 </DropdownMenuTrigger>
@@ -118,7 +121,11 @@ export default function AppNav({
                   <DropdownMenuItem
                     variant="destructive"
                     className="group cursor-pointer duration-200"
-                    onClick={() => signOut()}
+                    onClick={async () =>
+                      await signOut({
+                        fetchOptions: { onSuccess: () => router.push("/") },
+                      })
+                    }
                   >
                     <LogOutIcon className="group-hover:scale-90" /> Sign Out
                   </DropdownMenuItem>
