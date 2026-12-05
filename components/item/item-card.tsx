@@ -48,7 +48,12 @@ export default function ItemCard({
   }, [favorite, purchased]);
 
   return (
-    <Card className="flex-1 gap-2 pt-0 pb-3 duration-200 hover:scale-102">
+    <Card
+      className={cn(
+        "flex-1 gap-2 pt-0 pb-3 duration-200 hover:scale-102",
+        checked && "grayscale-100",
+      )}
+    >
       <div className="relative">
         <Image
           src={image}
@@ -108,9 +113,15 @@ export default function ItemCard({
       </div>
       <div className="flex flex-col gap-2">
         <CardHeader className="px-2">
-          <CardTitle className="text-sm font-bold">{itemName}</CardTitle>
+          <CardTitle
+            className={cn("text-sm font-bold", checked && "line-through")}
+          >
+            {itemName}
+          </CardTitle>
           {sourceLink && (
-            <CardDescription className="line-clamp-1 text-sm">
+            <CardDescription
+              className={cn("line-clamp-1 text-sm", checked && "line-through")}
+            >
               <Link
                 target="_blank"
                 href={sourceLink}

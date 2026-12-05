@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { DollarSignIcon, EditIcon } from "lucide-react";
 import { Dropzone } from "@/components/ui/dropzone";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -139,6 +139,13 @@ export default function EditItemDialog({
     });
   }
 
+  useEffect(() => {
+    form.setValue("name", name);
+    form.setValue("price", price);
+    form.setValue("sourceLink", sourceLink);
+    form.setValue("imageURL", imageURL);
+  }, [name, price, sourceLink, imageURL, form]);
+
   return (
     <Dialog
       open={open}
@@ -159,11 +166,14 @@ export default function EditItemDialog({
           </Button>
         }
       />
-      <DialogContent className="max-h-[90vh] scrollbar-none overflow-y-scroll">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle className="font-semibold">Edit your item.</DialogTitle>
         </DialogHeader>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="max-h-[60vh] scrollbar-none overflow-y-scroll"
+        >
           <FieldGroup>
             <Controller
               name="imageURL"
@@ -262,7 +272,7 @@ export default function EditItemDialog({
 
         {success && <SuccessMessage>{success}</SuccessMessage>}
         {error && <ErrorMessage>{error}</ErrorMessage>}
-        <DialogFooter className="flex-row">
+        <DialogFooter className="flex-row bg-[#141c16]">
           <DialogClose
             render={
               <Button

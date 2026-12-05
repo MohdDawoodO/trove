@@ -155,7 +155,10 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
         <DialogHeader>
           <DialogTitle className="font-semibold">Add a new item.</DialogTitle>
         </DialogHeader>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="max-h-[60vh] scrollbar-none overflow-y-scroll"
+        >
           <FieldGroup>
             <Controller
               name="imageURL"

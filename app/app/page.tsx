@@ -8,10 +8,8 @@ import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import emptyBox from "@/public/media/empty box.json";
 import { Button } from "@/components/ui/button";
 import ItemsGrid from "@/components/item/items-grid";
-import SavingsInputCard from "@/components/expense/savings-input-card";
-import TimelineCard from "@/components/expense/timeline-card";
-import { Card, CardContent } from "@/components/ui/card";
 import { headers } from "next/headers";
+import TimelineSection from "@/components/timeline/timeline-section";
 
 export const instant = false;
 
@@ -51,6 +49,17 @@ export default async function AppPage() {
       </div>
     );
   }
+
+  const checkedItems = wishlistedItems
+    .filter((item) => item.checked)
+    .sort((a, b) => Number(b.favorite) - Number(a.favorite));
+
+  const uncheckedItems = wishlistedItems
+    .filter((item) => !item.checked)
+    .sort((a, b) => Number(b.favorite) - Number(a.favorite));
+
+  const itemsToDisplay = [...uncheckedItems, ...checkedItems];
+
   let timeline: {
     month: number;
     item: {
@@ -95,44 +104,8 @@ export default async function AppPage() {
 
   return (
     <div className="flex-1">
-      <ItemsGrid wishlistedItems={wishlistedItems} />
-      <div className="flex flex-col gap-6 pb-12">
-        <div>
-          <h2 className="text-lg font-medium sm:text-xl">Savings Timeline</h2>
-          <p className="text-muted-foreground text-sm">
-            Track when your savings progress and see when you can get your
-            wishlisted items.
-          </p>
-        </div>
-        <div className="flex flex-col gap-12 md:flex-row-reverse md:gap-4">
-          <SavingsInputCard monthlySavings={savings} />
-          {!savings ? (
-            <Card className="flex-2">
-              <CardContent className="flex h-full items-center justify-center text-center">
-                <p className="text-muted-foreground text-sm">
-                  Please add your monthly savings to view a timeline.
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="flex flex-2 flex-col gap-4">
-              {timeline.map((time) => (
-                <TimelineCard
-                  key={time.item.id}
-                  month={time.month}
-                  price={time.item.price}
-                  image={time.item.imageURL}
-                  name={time.item.name}
-                  favorite={time.item.favorite}
-                  id={time.item.id}
-                  sourceLink={time.item.sourceLink}
-                  checked={time.item.checked}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      <ItemsGrid wishlistedItems={itemsToDisplay} />
+      <TimelineSection timeline={timeline} savings={savings} />
 
       <div className="pointer-events-none fixed top-0 left-1/2 h-full w-full max-w-7xl -translate-x-1/2">
         <AddItemDialog />

@@ -5,7 +5,7 @@ import {
   timestamp,
   boolean,
   index,
-  integer,
+  real,
   serial,
 } from "drizzle-orm/pg-core";
 
@@ -20,7 +20,7 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
-  monthlySavings: integer("monthly_savings").default(0).notNull(),
+  monthlySavings: real("monthly_savings").default(0).notNull(),
 });
 
 export const session = pgTable(
@@ -88,7 +88,7 @@ export const items = pgTable("item", {
     .notNull()
     .references(() => user.id),
   name: text("name").notNull(),
-  price: integer("price").notNull(),
+  price: real("price").notNull(),
   favorite: boolean("favorite").default(false).notNull(),
   imageURL: text("image").notNull(),
   imageID: text("imageID").notNull(),

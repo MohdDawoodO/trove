@@ -52,14 +52,18 @@ export default function ItemsGrid({
           <Button
             className="w-fit self-center rounded-full font-semibold"
             onClick={() => {
-              if (itemsToShow.length > 10) {
+              if (itemsToShow.length === wishlistedItems.length) {
                 setItemsToShow(wishlistedItems.slice(0, 10));
               } else {
-                setItemsToShow(wishlistedItems);
+                setItemsToShow(
+                  wishlistedItems.slice(0, itemsToShow.length + 10),
+                );
               }
             }}
           >
-            {itemsToShow.length > 10 ? "View less" : "View more"}
+            {itemsToShow.length === wishlistedItems.length
+              ? "View less"
+              : "View more"}
           </Button>
           <Separator className="flex-1" />
         </div>

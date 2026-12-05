@@ -83,7 +83,7 @@ export function Dropzone({
                   if (setValue) setValue(undefined);
                 }}
                 variant={"secondary"}
-                className="bg-primary/75 hover:bg-primary/50 absolute -top-1 -right-1 h-5 w-5 cursor-pointer rounded-full text-white"
+                className="bg-primary hover:bg-primary/80 absolute -top-1 -right-1 h-5 w-5 cursor-pointer rounded-full text-black"
               >
                 <XIcon size={12} className="scale-90" />
               </Button>
