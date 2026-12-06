@@ -97,7 +97,7 @@ export default function TimelineCard({
               <div className="flex flex-col justify-between">
                 <div className="flex flex-col gap-2">
                   <h2 className="text-base font-semibold">{name}</h2>
-                  <Badge variant="secondary">${price}</Badge>
+                  <Badge variant="secondary">${price.toLocaleString()}</Badge>
                 </div>
                 {sourceLink && (
                   <Link

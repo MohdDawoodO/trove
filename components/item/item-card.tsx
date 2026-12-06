@@ -69,7 +69,7 @@ export default function ItemCard({
             checked && "line-through",
           )}
         >
-          ${price}
+          ${price.toLocaleString()}
         </Badge>
         <Button
           className="absolute top-1.25 left-1 h-7 w-7"

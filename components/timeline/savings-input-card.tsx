@@ -17,11 +17,14 @@ import {
 import { useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { updateSavings } from "@/server/actions/update-savings";
+import { Separator } from "@/components/ui/separator";
 
 export default function SavingsInputCard({
   monthlySavings,
+  totalPrice,
 }: {
   monthlySavings: number;
+  totalPrice: number;
 }) {
   const [savings, setSavings] = useState(monthlySavings);
   const [inputValue, setInputValue] = useState(String(savings));
@@ -36,7 +39,7 @@ export default function SavingsInputCard({
           Enter how much you save each month to track your timeline.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -69,6 +72,11 @@ export default function SavingsInputCard({
             </InputGroupAddon>
           </InputGroup>
         </form>
+        <Separator />
+        <div className="text-muted-foreground flex justify-between">
+          <h2>Total wishlist value</h2>
+          <p>${totalPrice.toLocaleString()}</p>
+        </div>
       </CardContent>
     </Card>
   );

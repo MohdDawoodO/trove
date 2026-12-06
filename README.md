@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trove — A Personal Wishlist Tracker
 
-## Getting Started
+Trove is a full-stack personal wishlist tracker designed to help users organize the things they want, keep track of
+their spending goals, and plan their purchases realistically.
 
-First, run the development server:
+Instead of simply storing wishlist items, Trove helps users prioritize what they want to buy and estimate when they can
+afford each item based on their monthly savings.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Authentication:** Register and sign in using Google or GitHub.
+- **Wishlist Management:** Add items with an image, name, price, and optional product link. Edit or delete existing
+  items.
+- **Favorites:** Mark items as favorites and filter your wishlist to bring them to the top while visually de-emphasizing
+  other items.
+- **Search:** Quickly find items in your wishlist.
+- **Currency Selection:** Choose your preferred currency, including USD, INR, EUR, and more.
+- **Purchase Tracking:** Mark items as purchased to keep your wishlist up to date.
+- **Savings Timeline:** Enter your monthly savings to generate a personalized purchase timeline.
+- **Purchase Prioritization:** Items are prioritized based on favorite status and price:
+    - Favorite, lower-priced items
+    - Favorite, higher-priced items
+    - Non-favorite, lower-priced items
+    - Non-favorite, higher-priced items
+- **Purchase Estimates:** See which items you could afford each month, including months where multiple purchases become
+  possible.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design & Experience
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Trove uses a dark, green-focused theme with a clean and minimal interface.
 
-## Learn More
+- Responsive wishlist grid with up to six items per row.
+- Subtle hover scaling on wishlist cards.
+- Smooth layout transitions and card movement animations when searching or applying filters.
+- Simple navigation with search, account options, and theme controls.
+- Quick item creation through a floating action button.
 
-To learn more about Next.js, take a look at the following resources:
+## Goal
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Trove aims to make wishlist management more practical by turning a collection of things you want into a structured and
+realistic purchase plan.

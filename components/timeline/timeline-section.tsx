@@ -23,9 +23,11 @@ type TimelineType = {
 export default function TimelineSection({
   savings,
   timeline,
+  totalPrice,
 }: {
   savings: number;
   timeline: TimelineType;
+  totalPrice: number;
 }) {
   const [timelineToShow, setTimelineToShow] = useState<TimelineType>([]);
 
@@ -38,14 +40,17 @@ export default function TimelineSection({
   return (
     <div className="flex flex-col gap-6 pb-12">
       <div>
-        <h2 className="text-lg font-medium sm:text-xl">Savings Timeline</h2>
+        <div className="flex w-full justify-between">
+          <h2 className="text-lg font-medium sm:text-xl">Savings Timeline</h2>
+          {/*<p>das</p>*/}
+        </div>
         <p className="text-muted-foreground text-sm">
           Track when your savings progress and see when you can get your
           wishlisted items.
         </p>
       </div>
       <div className="flex flex-col gap-12 md:flex-row-reverse md:gap-4">
-        <SavingsInputCard monthlySavings={savings} />
+        <SavingsInputCard monthlySavings={savings} totalPrice={totalPrice} />
         {!savings ? (
           <Card className="flex-2">
             <CardContent className="flex h-full items-center justify-center text-center">
