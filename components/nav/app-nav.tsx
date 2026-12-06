@@ -23,6 +23,8 @@ import {
   ChangeNameDialogTrigger,
 } from "@/components/profile/name-dialog";
 import { useRouter } from "next/navigation";
+import { useAtom } from "jotai";
+import { searchState } from "@/lib/states";
 
 export default function AppNav({
   image,
@@ -32,7 +34,7 @@ export default function AppNav({
   name: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [searchInput, setSearchInput] = useState("");
+  const [searchInput, setSearchInput] = useAtom(searchState);
 
   const router = useRouter();
 

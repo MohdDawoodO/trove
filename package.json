@@ -27,6 +27,8 @@
     "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
+    "fuzzy-search": "^3.3.0",
+    "jotai": "^3.1.0",
     "lucide-react": "^1.81.0",
     "next": "16.4.6",
     "next-safe-action": "^8.7.4",
@@ -42,6 +44,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/fuzzy-search": "^2.1.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
