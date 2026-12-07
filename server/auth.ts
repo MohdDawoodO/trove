@@ -19,6 +19,7 @@ export const auth = betterAuth({
   user: {
     additionalFields: {
       monthlySavings: { type: "number", required: false, default: 0 },
+      currency: { type: "string", required: false, default: "usd" },
     },
   },
 });

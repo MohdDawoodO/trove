@@ -13,7 +13,11 @@ export default async function AppLayout({ children }: PropsWithChildren) {
 
   return (
     <div className="flex min-h-screen flex-col gap-8">
-      <AppNav image={session.user.image} name={session.user.name} />
+      <AppNav
+        image={session.user.image}
+        name={session.user.name}
+        currency={session.user.currency}
+      />
       {children}
     </div>
   );

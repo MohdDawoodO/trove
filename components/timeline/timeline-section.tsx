@@ -21,10 +21,12 @@ type TimelineType = {
 }[];
 
 export default function TimelineSection({
+  currency,
   savings,
   timeline,
   totalPrice,
 }: {
+  currency: string;
   savings: number;
   timeline: TimelineType;
   totalPrice: number;
@@ -50,7 +52,11 @@ export default function TimelineSection({
         </p>
       </div>
       <div className="flex flex-col gap-12 md:flex-row-reverse md:gap-4">
-        <SavingsInputCard monthlySavings={savings} totalPrice={totalPrice} />
+        <SavingsInputCard
+          monthlySavings={savings}
+          totalPrice={totalPrice}
+          currency={currency}
+        />
         {!savings ? (
           <Card className="flex-2">
             <CardContent className="flex h-full items-center justify-center text-center">
@@ -64,6 +70,7 @@ export default function TimelineSection({
             {timelineToShow.map((time) => (
               <TimelineCard
                 key={time.item.id}
+                currency={currency}
                 month={time.month}
                 price={time.item.price}
                 image={time.item.imageURL}

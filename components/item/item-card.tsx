@@ -10,7 +10,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { HeartIcon, SquareArrowUpRightExitIcon } from "lucide-react";
+import {
+  DollarSignIcon,
+  HeartIcon,
+  SquareArrowUpRightExitIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { addToFavoriteHandler } from "@/server/actions/add-to-favorite-handler";
@@ -19,6 +23,7 @@ import DeleteItemDialog from "@/components/item/delete-item-dialog";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { checkItemHandler } from "@/server/actions/check-item-handler";
+import { currencies } from "@/lib/common-variables";
 
 export default function ItemCard({
   id,
@@ -28,8 +33,10 @@ export default function ItemCard({
   sourceLink,
   price,
   checked: purchased,
+  currency,
 }: {
   id: number;
+  currency: string;
   favorite: boolean;
   price: number;
   itemName: string;
@@ -39,6 +46,8 @@ export default function ItemCard({
 }) {
   const [liked, setLiked] = useState(favorite);
   const [checked, setChecked] = useState(purchased);
+
+  const selectedCurrency = currencies.find((a) => a.value === currency);
 
   useEffect(() => {
     (async function setState() {
@@ -65,11 +74,16 @@ export default function ItemCard({
         />
         <Badge
           className={cn(
-            "absolute bottom-1.25 left-1",
+            "absolute bottom-1.25 left-1 gap-0",
             checked && "line-through",
           )}
         >
-          ${price.toLocaleString()}
+          {selectedCurrency ? (
+            <selectedCurrency.icon size={12} />
+          ) : (
+            <DollarSignIcon size={12} />
+          )}
+          {price.toLocaleString()}
         </Badge>
         <Button
           className="absolute top-1.25 left-1 h-7 w-7"
@@ -91,6 +105,7 @@ export default function ItemCard({
             sourceLink={sourceLink!}
             name={itemName}
             imageURL={image}
+            currency={currency}
           />
           <DeleteItemDialog itemID={id} />
         </ButtonGroup>

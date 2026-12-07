@@ -38,8 +38,15 @@ import { upload } from "@imagekit/next";
 import { imageKitSignature } from "@/lib/image-kit-signature";
 import { Progress } from "@/components/ui/progress";
 import { useRouter } from "next/navigation";
+import { currencies } from "@/lib/common-variables";
 
-export default function AddItemDialog({ render }: { render?: ReactElement }) {
+export default function AddItemDialog({
+  render,
+  currency,
+}: {
+  render?: ReactElement;
+  currency: string;
+}) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -47,6 +54,8 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
   const [success, setSuccess] = useState("");
 
   const router = useRouter();
+
+  const selectedCurrency = currencies.find((a) => a.value === currency);
 
   const form = useForm({
     resolver: zodResolver(ItemSchema),
@@ -221,7 +230,11 @@ export default function AddItemDialog({ render }: { render?: ReactElement }) {
                         className="[&::-webkit-inner-spin-button]:appearance-none"
                       />
                       <InputGroupAddon>
-                        <DollarSignIcon />
+                        {selectedCurrency ? (
+                          <selectedCurrency.icon />
+                        ) : (
+                          <DollarSignIcon />
+                        )}
                       </InputGroupAddon>
                     </InputGroup>
                     {fieldState.invalid && (

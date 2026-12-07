@@ -21,6 +21,7 @@
     "@imagekit/nodejs": "^7.15.0",
     "@lottiefiles/dotlottie-react": "^0.22.3",
     "@neondatabase/serverless": "^1.2.2",
+    "axios": "^1.22.0",
     "better-auth": "^1.7.29",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

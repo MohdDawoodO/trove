@@ -7,7 +7,10 @@ import {
   index,
   real,
   serial,
+  pgEnum,
 } from "drizzle-orm/pg-core";
+
+export const currencyEnum = pgEnum("currency", ["usd", "inr", "eur", "gbp"]);
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -21,6 +24,7 @@ export const user = pgTable("user", {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
   monthlySavings: real("monthly_savings").default(0).notNull(),
+  currency: currencyEnum().default("usd").notNull(),
 });
 
 export const session = pgTable(

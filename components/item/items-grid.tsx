@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Separator } from "@/components/ui/separator";
 import { useAtomValue } from "jotai";
-import { searchState } from "@/lib/states";
+import { searchState } from "@/lib/common-variables";
 import FuzzySearch from "fuzzy-search";
 
 type WishlistedItems = {
@@ -19,8 +19,10 @@ type WishlistedItems = {
 }[];
 
 export default function ItemsGrid({
+  currency,
   wishlistedItems,
 }: {
+  currency: string;
   wishlistedItems: WishlistedItems;
 }) {
   const searchInput = useAtomValue(searchState);
@@ -48,6 +50,7 @@ export default function ItemsGrid({
             {searchedItems.slice(0, shownItemCount).map((item) => (
               <ItemCard
                 key={item.id}
+                currency={currency}
                 id={item.id}
                 favorite={item.favorite}
                 itemName={item.name}

@@ -14,20 +14,31 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { updateSavings } from "@/server/actions/update-savings";
 import { Separator } from "@/components/ui/separator";
+import { currencies } from "@/lib/common-variables";
 
 export default function SavingsInputCard({
+  currency,
   monthlySavings,
   totalPrice,
 }: {
+  currency: string;
   monthlySavings: number;
   totalPrice: number;
 }) {
   const [savings, setSavings] = useState(monthlySavings);
   const [inputValue, setInputValue] = useState(String(savings));
+
+  const selectedCurrency = currencies.find((a) => a.value === currency);
+
+  useEffect(() => {
+    (async function setState() {
+      setInputValue(String(monthlySavings));
+    })();
+  }, [monthlySavings]);
 
   const { execute, status } = useAction(updateSavings);
 
@@ -68,14 +79,25 @@ export default function SavingsInputCard({
               )}
             </InputGroupButton>
             <InputGroupAddon>
-              <DollarSignIcon />
+              {selectedCurrency ? (
+                <selectedCurrency.icon />
+              ) : (
+                <DollarSignIcon />
+              )}
             </InputGroupAddon>
           </InputGroup>
         </form>
         <Separator />
         <div className="text-muted-foreground flex justify-between">
           <h2>Total wishlist value</h2>
-          <p>${totalPrice.toLocaleString()}</p>
+          <p className="flex items-center">
+            {selectedCurrency ? (
+              <selectedCurrency.icon size={14} />
+            ) : (
+              <DollarSignIcon />
+            )}
+            {totalPrice.toLocaleString()}
+          </p>
         </div>
       </CardContent>
     </Card>

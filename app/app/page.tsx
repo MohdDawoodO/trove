@@ -45,6 +45,7 @@ export default async function AppPage() {
         </div>
         <AddItemDialog
           render={<Button className="w-full max-w-md">Add an Item</Button>}
+          currency={session.user.currency!}
         />
       </div>
     );
@@ -104,15 +105,19 @@ export default async function AppPage() {
 
   return (
     <div className="flex-1">
-      <ItemsGrid wishlistedItems={itemsToDisplay} />
+      <ItemsGrid
+        wishlistedItems={itemsToDisplay}
+        currency={session.user.currency!}
+      />
       <TimelineSection
+        currency={session.user.currency!}
         timeline={timeline}
         savings={savings}
         totalPrice={totalPrice}
       />
 
       <div className="pointer-events-none fixed top-0 left-1/2 h-full w-full max-w-7xl -translate-x-1/2">
-        <AddItemDialog />
+        <AddItemDialog currency={session.user.currency!} />
       </div>
     </div>
   );

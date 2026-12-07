@@ -4,9 +4,13 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ArrowLeftIcon, LogOutIcon, SearchIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, LogOutIcon, SearchIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { signOut } from "@/server/auth-client";
 import { Button } from "@/components/ui/button";
@@ -24,12 +28,15 @@ import {
 } from "@/components/profile/name-dialog";
 import { useRouter } from "next/navigation";
 import { useAtom } from "jotai";
-import { searchState } from "@/lib/states";
+import { currencies, searchState } from "@/lib/common-variables";
+import changeCurrency from "@/server/actions/change-currency";
 
 export default function AppNav({
+  currency,
   image,
   name,
 }: {
+  currency: string | null | undefined;
   image: string | null | undefined;
   name: string;
 }) {
@@ -47,6 +54,8 @@ export default function AppNav({
     window.addEventListener("resize", () => resizeFn());
     return () => window.removeEventListener("resize", () => resizeFn());
   }, []);
+
+  const selectedCurrency = currencies.find((a) => a.value === currency);
 
   return (
     <header>
@@ -120,6 +129,42 @@ export default function AppNav({
                   className="relative z-20 min-w-36"
                 >
                   <ChangeNameDialogTrigger />
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                      {selectedCurrency ? (
+                        <>
+                          <selectedCurrency.icon /> {selectedCurrency?.currency}
+                        </>
+                      ) : (
+                        "Select Currency"
+                      )}
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuPortal>
+                      <DropdownMenuSubContent side="left">
+                        {currencies.map((currency) => (
+                          <DropdownMenuItem
+                            key={currency.currency}
+                            onClick={async () => {
+                              if (currency.value === selectedCurrency?.value)
+                                return;
+
+                              await changeCurrency(
+                                currency.value as "usd" | "inr" | "eur" | "gbp",
+                              );
+
+                              router.refresh()
+                            }}
+                          >
+                            <currency.icon />
+                            {currency.currency}
+                            {currency.value === selectedCurrency?.value && (
+                              <CheckIcon />
+                            )}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuSubContent>
+                    </DropdownMenuPortal>
+                  </DropdownMenuSub>
                   <DropdownMenuItem
                     variant="destructive"
                     className="group cursor-pointer duration-200"

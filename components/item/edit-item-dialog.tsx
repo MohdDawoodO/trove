@@ -37,14 +37,17 @@ import { Progress } from "@/components/ui/progress";
 import { useRouter } from "next/navigation";
 import { EditItemSchema } from "@/types/edit-item-schema";
 import { editItem } from "@/server/actions/edit-item";
+import { currencies } from "@/lib/common-variables";
 
 export default function EditItemDialog({
+  currency,
   itemID,
   name,
   price,
   imageURL,
   sourceLink,
 }: {
+  currency: string;
   itemID: number;
   name: string;
   imageURL: string;
@@ -58,6 +61,8 @@ export default function EditItemDialog({
   const [success, setSuccess] = useState("");
 
   const router = useRouter();
+
+  const selectedCurrency = currencies.find((a) => a.value === currency);
 
   const form = useForm({
     resolver: zodResolver(EditItemSchema),
@@ -235,7 +240,11 @@ export default function EditItemDialog({
                       className="[&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <InputGroupAddon>
-                      <DollarSignIcon />
+                      {selectedCurrency ? (
+                        <selectedCurrency.icon />
+                      ) : (
+                        <DollarSignIcon />
+                      )}
                     </InputGroupAddon>
                   </InputGroup>
                   {fieldState.invalid && (
