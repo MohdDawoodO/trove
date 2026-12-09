@@ -30,6 +30,7 @@ import { useRouter } from "next/navigation";
 import { useAtom } from "jotai";
 import { currencies, searchState } from "@/lib/common-variables";
 import changeCurrency from "@/server/actions/change-currency";
+import { toast } from "@/components/ui/toast";
 
 export default function AppNav({
   currency,
@@ -148,11 +149,19 @@ export default function AppNav({
                               if (currency.value === selectedCurrency?.value)
                                 return;
 
-                              await changeCurrency(
-                                currency.value as "usd" | "inr" | "eur" | "gbp",
+                              await toast.promise(
+                                changeCurrency(
+                                  currency.value as
+                                    "usd" | "inr" | "eur" | "gbp",
+                                ),
+                                {
+                                  loading: "Changing currency...",
+                                  success: "Currency changed!",
+                                  error: "Something went wrong",
+                                },
                               );
 
-                              router.refresh()
+                              router.refresh();
                             }}
                           >
                             <currency.icon />
